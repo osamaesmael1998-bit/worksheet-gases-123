@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورقة عمل — الغازات (الحصات 1 و2 و3)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Cairo', Arial, sans-serif;
+    background: #f0f4f8;
+    color: #1a2e3a;
+    direction: rtl;
+    padding: 16px;
+    font-size: 15px;
+  }
+  .page { max-width: 820px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #0D3349, #1A5C7A);
+    border-radius: 14px;
+    padding: 22px 28px;
+    margin-bottom: 20px;
+    color: #fff;
+    text-align: center;
+  }
+  .header h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .header p  { font-size: 13px; color: #a8d8ea; margin-top: 2px; }
+  .badge {
+    display: inline-block;
+    background: #00A896;
+    color: #fff;
+    font-size: 12px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  .info-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    border: 1px solid #d4e6f0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .info-card label { font-size: 13px; color: #5B8FA8; font-weight: 600; display: block; margin-bottom: 4px; }
+  .info-card input {
+    width: 100%; padding: 9px 12px;
+    border: 1.5px solid #d4e6f0; border-radius: 8px;
+    font-size: 14px; font-family: inherit; direction: rtl;
+    background: #f8fbfd; transition: border-color 0.2s;
+  }
+  .info-card input:focus { outline: none; border-color: #00A896; background: #fff; }
+
+  .section-title {
+    background: linear-gradient(90deg, #1A5C7A, #0D3349);
+    color: #fff; padding: 10px 18px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .lesson-badge {
+    display: inline-block;
+    background: #0D3349;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+
+  .q-card {
+    background: #fff; border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 14px;
+    border: 1px solid #d4e6f0; transition: box-shadow 0.2s;
+  }
+  .q-card:hover { box-shadow: 0 4px 16px rgba(13,51,73,0.08); }
+
+  .q-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num {
+    background: #0D3349; color: #fff;
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .q-text { font-size: 15px; font-weight: 600; line-height: 1.6; flex: 1; }
+
+  .hint-btn {
+    background: none; border: 1.5px solid #00A896; color: #00A896;
+    padding: 4px 12px; border-radius: 20px; font-size: 12px;
+    cursor: pointer; font-family: inherit; margin-bottom: 10px; transition: all 0.2s;
+  }
+  .hint-btn:hover { background: #00A896; color: #fff; }
+  .hint-box {
+    background: #e8f7f5; border-right: 3px solid #00A896;
+    border-radius: 6px; padding: 8px 12px; font-size: 13px;
+    color: #0D3349; margin-bottom: 10px; display: none;
+  }
+
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .option {
+    display: flex; align-items: center; gap: 10px;
+    background: #f8fbfd; border: 1.5px solid #d4e6f0;
+    border-radius: 8px; padding: 10px 14px; cursor: pointer;
+    transition: all 0.2s; font-size: 14px;
+  }
+  .option:hover { border-color: #1A5C7A; background: #eef6fa; }
+  .option input[type="radio"] { accent-color: #0D3349; width: 16px; height: 16px; }
+  .option.correct { border-color: #27AE60; background: #eafaf1; color: #1a5c2a; }
+  .option.wrong   { border-color: #C0392B; background: #fdf0ee; color: #7b1e1e; }
+
+  .num-wrap { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+  .num-input {
+    width: 140px; padding: 9px 12px; border: 1.5px solid #d4e6f0;
+    border-radius: 8px; font-size: 15px; font-family: inherit;
+    text-align: center; transition: border-color 0.2s;
+  }
+  .num-input:focus { outline: none; border-color: #00A896; }
+  .unit-label { font-size: 13px; color: #5B8FA8; font-weight: 600; }
+
+  .steps-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  .steps-table th {
+    background: #0D3349; color: #fff;
+    padding: 8px 12px; text-align: right; font-weight: 600; font-size: 13px;
+  }
+  .steps-table td { padding: 8px 12px; border-bottom: 1px solid #e8f0f5; vertical-align: middle; }
+  .steps-table tr:nth-child(even) td { background: #f8fbfd; }
+  .steps-table input {
+    width: 100%; padding: 6px 10px; border: 1.5px solid #d4e6f0;
+    border-radius: 6px; font-size: 14px; font-family: inherit; text-align: center; background: #fff;
+  }
+  .steps-table input:focus { outline: none; border-color: #00A896; }
+
+  .feedback {
+    margin-top: 10px; padding: 8px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; display: none;
+  }
+  .feedback.correct { background: #eafaf1; color: #1a5c2a; border: 1px solid #27AE60; }
+  .feedback.wrong   { background: #fdf0ee; color: #7b1e1e; border: 1px solid #C0392B; }
+
+  .check-btn {
+    background: #0D3349; color: #fff; border: none;
+    padding: 9px 20px; border-radius: 8px; font-size: 14px;
+    font-family: inherit; cursor: pointer; margin-top: 10px; transition: background 0.2s;
+  }
+  .check-btn:hover { background: #1A5C7A; }
+
+  .upload-section {
+    background: #fff; border-radius: 12px; padding: 20px 22px;
+    margin-bottom: 14px; border: 2px dashed #d4e6f0;
+    text-align: center; transition: border-color 0.2s;
+  }
+  .upload-section:hover { border-color: #00A896; }
+  .upload-section h3 { font-size: 15px; color: #0D3349; margin-bottom: 8px; }
+  .upload-section p  { font-size: 13px; color: #5B8FA8; margin-bottom: 14px; }
+  .upload-label {
+    display: inline-block; background: #0D3349; color: #fff;
+    padding: 10px 24px; border-radius: 8px; font-size: 14px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .upload-label:hover { background: #1A5C7A; }
+  #imageInput { display: none; }
+  #previewImg {
+    max-width: 100%; max-height: 300px; border-radius: 10px;
+    margin-top: 14px; border: 1px solid #d4e6f0; display: none;
+  }
+  .img-status { font-size: 13px; margin-top: 8px; }
+  .img-status.ok  { color: #27AE60; }
+  .img-status.err { color: #C0392B; }
+
+  .submit-btn {
+    width: 100%; background: linear-gradient(135deg, #00A896, #0D3349);
+    color: #fff; border: none; padding: 15px; border-radius: 12px;
+    font-size: 17px; font-family: inherit; font-weight: 700;
+    cursor: pointer; margin-top: 8px; transition: opacity 0.2s;
+  }
+  .submit-btn:hover { opacity: 0.9; }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .result-card {
+    background: #fff; border-radius: 12px; padding: 24px;
+    text-align: center; border: 2px solid #00A896; margin-top: 16px; display: none;
+  }
+  .result-card h2 { font-size: 22px; color: #0D3349; margin-bottom: 8px; }
+  .result-card .score { font-size: 48px; font-weight: 700; color: #00A896; }
+  .result-card p { font-size: 14px; color: #5B8FA8; margin-top: 6px; }
+
+  @media (max-width: 600px) {
+    .options { grid-template-columns: 1fr; }
+    .info-card { grid-template-columns: 1fr; }
+    .num-wrap { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>ورقة عمل — وحدة الغازات</h1>
+    <p>مدرسة المنارة الخاصة | الكيمياء — الصف العاشر المتقدم</p>
+    <p>أ/ أسامة محمد</p>
+    <span class="badge">الحصات 1 و2 و3 — Gases</span>
+  </div>
+
+  <!-- STUDENT INFO -->
+  <div class="info-card">
+    <div>
+      <label>اسم الطالب</label>
+      <input type="text" id="studentName" placeholder="اكتب اسمك هنا...">
+    </div>
+    <div>
+      <label>الشعبة</label>
+      <input type="text" id="studentClass" placeholder="مثال: C أو D">
+    </div>
+  </div>
+
+  <!-- SECTION 1: MCQ -->
+  <div class="section-title"><span>📝</span> القسم الأول — أسئلة اختيار من متعدد</div>
+
+  <!-- Q1 -->
+  <div class="q-card">
+    <span class="lesson-badge">الحصة 1 — نظرية الحركة الجزيئية</span>
+    <div class="q-header">
+      <div class="q-num">1</div>
+      <div class="q-text">ما المقصود بالتصادم المرن (Elastic Collision)؟</div>
+    </div>
+    <button class="hint-btn" onclick="toggleHint('h1')">💡 تلميح</button>
+    <div class="hint-box" id="h1">فكّر: ماذا يحدث للطاقة الحركية الإجمالية أثناء تصادم جسيمات الغاز؟</div>
+    <div class="options" id="q1">
+      <label class="option"><input type="radio" name="q1" value="a"> تصادم تضيع فيه الطاقة الحركية كلياً</label>
+      <label class="option"><input type="radio" name="q1" value="b"> تصادم لا تضيع فيه أي طاقة حركية</label>
+      <label class="option"><input type="radio" name="q1" value="c"> تصادم تتوقف فيه جسيمات الغاز</label>
+      <label class="option"><input type="radio" name="q1" value="d"> تصادم تتضاعف فيه الكتلة</label>
+    </div>
+    <div class="feedback" id="f1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card">
+    <span class="lesson-badge">الحصة 2 — تفسير سلوك الغازات</span>
+    <div class="q-header">
+      <div class="q-num">2</div>
+      <div class="q-text">لماذا يمكن ضغط الغاز داخل إطار السيارة ولا يمكن ضغط الماء بنفس السهولة؟</div>
+    </div>
+    <button class="hint-btn" onclick="toggleHint('h2')">💡 تلميح</button>
+    <div class="hint-box" id="h2">فكّر: ما الفرق بين ترتيب جسيمات الغاز والسائل؟</div>
+    <div class="options" id="q2">
+      <label class="option"><input type="radio" name="q2" value="a"> لأن الغاز أثقل من الماء</label>
+      <label class="option"><input type="radio" name="q2" value="b"> لأن الفراغ الكبير بين جسيمات الغاز يسمح بتقليص الحجم</label>
+      <label class="option"><input type="radio" name="q2" value="c"> لأن جسيمات الغاز لا تتحرك</label>
+      <label class="option"><input type="radio" name="q2" value="d"> لأن الغاز له شكل محدد</label>
+    </div>
+    <div class="feedback" id="f2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <span class="lesson-badge">الحصة 3 — قانون جراهام</span>
+    <div class="q-header">
+      <div class="q-num">3</div>
+      <div class="q-text">وفق قانون جراهام، أيّ الغازات ينتشر أسرع عند نفس درجة الحرارة؟</div>
+    </div>
+    <button class="hint-btn" onclick="toggleHint('h3')">💡 تلميح</button>
+    <div class="hint-box" id="h3">تذكّر: قانون جراهام — العلاقة بين الكتلة المولية ومعدل الانتشار عكسية</div>
+    <div class="options" id="q3">
+      <label class="option"><input type="radio" name="q3" value="a"> الغاز الأثقل دائماً</label>
+      <label class="option"><input type="radio" name="q3" value="b"> الغاز الأخف (ذو الكتلة المولية الأقل)</label>
+      <label class="option"><input type="radio" name="q3" value="c"> جميع الغازات تنتشر بنفس السرعة</label>
+      <label class="option"><input type="radio" name="q3" value="d"> الغاز ذو الحجم الأكبر</label>
+    </div>
+    <div class="feedback" id="f3"></div>
+  </div>
+
+  <!-- SECTION 2: CALCULATIONS -->
+  <div class="section-title"><span>🔢</span> القسم الثاني — المسائل الحسابية</div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <span class="lesson-badge">الحصة 1 — معادلة الطاقة الحركية</span>
+    <div class="q-header">
+      <div class="q-num">4</div>
+      <div class="q-text">جسيم غاز كتلته 4 g وسرعته 3 m/s — احسب طاقته الحركية باستخدام: KE = ½mv²</div>
+    </div>
+    <button class="hint-btn" onclick="toggleHint('h4')">💡 تلميح</button>
+    <div class="hint-box" id="h4">KE = ½ × الكتلة × (السرعة)² = ½ × 4 × (3)²</div>
+    <div class="num-wrap">
+      <span style="font-size:14px; color:#0D3349;">KE =</span>
+      <input type="number" class="num-input" id="q4" placeholder="0">
+      <span class="unit-label">J</span>
+    </div>
+    <button class="check-btn" onclick="checkNum(4, 18, 0.5)">تحقق من الإجابة</button>
+    <div class="feedback" id="f4"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card">
+    <span class="lesson-badge">الحصة 3 — قانون جراهام</span>
+    <div class="q-header">
+      <div class="q-num">5</div>
+      <div class="q-text">
+        احسب نسبة معدلات انتشار غاز الهيدروجين H2 وغاز الأكسجين O2<br>
+        (H = 1, O = 16)<br><br>
+        أكمل الخطوات:
+      </div>
+    </div>
+    <button class="hint-btn" onclick="toggleHint('h5')">💡 تلميح</button>
+    <div class="hint-box" id="h5">معدل A / معدل B = جذر (الكتلة المولية B / الكتلة المولية A) — ضع الغاز الأثقل في البسط</div>
+    <table class="steps-table">
+      <tr>
+        <th>الخطوة</th>
+        <th>العملية</th>
+        <th>الإجابة</th>
+      </tr>
+      <tr>
+        <td>الكتلة المولية H2</td>
+        <td>1 × 2</td>
+        <td><input type="number" id="q5a" placeholder="0"></td>
+      </tr>
+      <tr>
+        <td>الكتلة المولية O2</td>
+        <td>16 × 2</td>
+        <td><input type="number" id="q5b" placeholder="0"></td>
+      </tr>
+      <tr>
+        <td>نسبة معدلات الانتشار</td>
+        <td>جذر (O2 / H2)</td>
+        <td><input type="number" id="q5c" placeholder="0.0" step="0.1"></td>
+      </tr>
+    </table>
+    <button class="check-btn" onclick="checkSteps()">تحقق من الإجابة</button>
+    <div class="feedback" id="f5"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card">
+    <span class="lesson-badge">الحصة 3 — قانون جراهام — ربط بالإمارات</span>
+    <div class="q-header">
+      <div class="q-num">6</div>
+      <div class="q-text">
+        في مصانع ADNOC، تسرب غاز الميثان CH4 (الكتلة المولية = 16 g/mol)<br>
+        احسب نسبة معدل انتشاره مقارنة بغاز CO2 (الكتلة المولية = 44 g/mol)
+      </div>
+    </div>
+    <button class="hint-btn" onclick="toggleHint('h6')">💡 تلميح</button>
+    <div class="hint-box" id="h6">معدل CH4 / معدل CO2 = جذر (44 / 16) — الغاز الأثقل في البسط</div>
+    <div class="num-wrap">
+      <span style="font-size:14px; color:#0D3349;">نسبة المعدلات =</span>
+      <input type="number" class="num-input" id="q6" placeholder="0.0" step="0.1">
+    </div>
+    <button class="check-btn" onclick="checkNum(6, 1.66, 0.1)">تحقق من الإجابة</button>
+    <div class="feedback" id="f6"></div>
+  </div>
+
+  <!-- SECTION 3: IMAGE UPLOAD -->
+  <div class="section-title"><span>📸</span> القسم الثالث — رفع الحل</div>
+  <div class="upload-section">
+    <h3>ارفع صورة حلك على الورق</h3>
+    <p>صوّر حل السؤال الخامس (قانون جراهام) خطوة بخطوة وارفعها هنا</p>
+    <label class="upload-label" for="imageInput">📷 اختر صورة</label>
+    <input type="file" id="imageInput" accept="image/*" capture="environment" onchange="handleImage(event)">
+    <img id="previewImg" alt="معاينة الحل">
+    <div class="img-status" id="imgStatus"></div>
+  </div>
+
+  <!-- SUBMIT -->
+  <button class="submit-btn" onclick="submitAll()" id="submitBtn">
+    ✅ إرسال جميع الإجابات
+  </button>
+
+  <div class="result-card" id="resultCard">
+    <h2>أحسنت! تم إرسال إجاباتك ✅</h2>
+    <div class="score" id="scoreDisplay">0/6</div>
+    <p id="scoreMsg"></p>
+    <p style="margin-top:12px; font-size:13px; color:#5B8FA8;">وصلت إجاباتك إلى المعلم بنجاح 🎯</p>
+  </div>
+
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyE8quFeU_a_65LSUgYi0XJXXAaSXk_uyh9ONxdf9iOq2mgy4ueu7riTtRG5pS_7puslg/exec";
+
+  const ANSWERS = { q1: "b", q2: "b", q3: "b" };
+
+  function toggleHint(id) {
+    const box = document.getElementById(id);
+    box.style.display = box.style.display === "block" ? "none" : "block";
+  }
+
+  document.querySelectorAll('.options input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      const qName = this.name;
+      const qNum  = qName.replace('q','');
+      const correct = ANSWERS[qName];
+      const allOpts = document.querySelectorAll(`input[name="${qName}"]`);
+      const fb = document.getElementById('f' + qNum);
+      allOpts.forEach(r => {
+        const label = r.parentElement;
+        label.classList.remove('correct','wrong');
+        if (r.value === correct) label.classList.add('correct');
+        else if (r.checked) label.classList.add('wrong');
+      });
+      fb.style.display = "block";
+      if (this.value === correct) {
+        fb.className = "feedback correct";
+        fb.textContent = "✅ إجابة صحيحة!";
+      } else {
+        fb.className = "feedback wrong";
+        fb.textContent = "❌ إجابة خاطئة، حاول مرة أخرى.";
+      }
+    });
+  });
+
+  function checkNum(qNum, correct, tolerance) {
+    const val = parseFloat(document.getElementById('q' + qNum).value);
+    const fb  = document.getElementById('f' + qNum);
+    fb.style.display = "block";
+    if (isNaN(val)) {
+      fb.className = "feedback wrong";
+      fb.textContent = "⚠️ أدخل رقماً صحيحاً.";
+      return;
+    }
+    if (Math.abs(val - correct) <= tolerance) {
+      fb.className = "feedback correct";
+      fb.textContent = "✅ إجابة صحيحة!";
+    } else {
+      fb.className = "feedback wrong";
+      fb.textContent = "❌ غير صحيح. راجع خطوات الحساب.";
+    }
+  }
+
+  function checkSteps() {
+    const answers = [
+      { id: "q5a", correct: 2,    tol: 0 },
+      { id: "q5b", correct: 32,   tol: 0 },
+      { id: "q5c", correct: 4.0,  tol: 0.1 },
+    ];
+    let allCorrect = true;
+    answers.forEach(a => {
+      const val = parseFloat(document.getElementById(a.id).value);
+      const input = document.getElementById(a.id);
+      if (isNaN(val) || Math.abs(val - a.correct) > a.tol) {
+        input.style.borderColor = "#C0392B";
+        allCorrect = false;
+      } else {
+        input.style.borderColor = "#27AE60";
+      }
+    });
+    const fb = document.getElementById('f5');
+    fb.style.display = "block";
+    if (allCorrect) {
+      fb.className = "feedback correct";
+      fb.textContent = "✅ جميع الخطوات صحيحة! H2 ينتشر 4 مرات أسرع من O2";
+    } else {
+      fb.className = "feedback wrong";
+      fb.textContent = "❌ بعض الخطوات تحتاج مراجعة — الخانات الحمراء خاطئة.";
+    }
+  }
+
+  let imageBase64 = "";
+  function handleImage(event) {
+    const file = event.target.files[0];
+    const status = document.getElementById('imgStatus');
+    const preview = document.getElementById('previewImg');
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      status.textContent = "❌ الملف المختار ليس صورة.";
+      status.className = "img-status err";
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      status.textContent = "❌ الصورة كبيرة جداً (الحد الأقصى 5MB).";
+      status.className = "img-status err";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const maxW = 800;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        canvas.width  = img.width  * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        imageBase64 = canvas.toDataURL('image/jpeg', 0.7);
+        preview.src = imageBase64;
+        preview.style.display = "block";
+        status.textContent = "✅ تم تحميل الصورة بنجاح.";
+        status.className = "img-status ok";
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function calcScore() {
+    let score = 0;
+    ['q1','q2','q3'].forEach(q => {
+      const sel = document.querySelector(`input[name="${q}"]:checked`);
+      if (sel && sel.value === ANSWERS[q]) score++;
+    });
+    const v4 = parseFloat(document.getElementById('q4').value);
+    if (!isNaN(v4) && Math.abs(v4 - 18) <= 0.5) score++;
+    const steps = [
+      { id: "q5a", c: 2,   t: 0   },
+      { id: "q5b", c: 32,  t: 0   },
+      { id: "q5c", c: 4.0, t: 0.1 },
+    ];
+    if (steps.every(s => { const v = parseFloat(document.getElementById(s.id).value); return !isNaN(v) && Math.abs(v - s.c) <= s.t; })) score++;
+    const v6 = parseFloat(document.getElementById('q6').value);
+    if (!isNaN(v6) && Math.abs(v6 - 1.66) <= 0.1) score++;
+    return score;
+  }
+
+  async function submitAll() {
+    const name  = document.getElementById('studentName').value.trim();
+    const klass = document.getElementById('studentClass').value.trim();
+    if (!name || !klass) {
+      alert("من فضلك أدخل اسمك والشعبة أولاً.");
+      return;
+    }
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = "⏳ جاري الإرسال...";
+    const score = calcScore();
+    const payload = {
+      timestamp:   new Date().toLocaleString('ar-EG'),
+      studentName: name,
+      class:       klass,
+      lesson:      "وحدة الغازات — الحصات 1 و2 و3",
+      q1:          (document.querySelector('input[name="q1"]:checked') || {}).value || "—",
+      q2:          (document.querySelector('input[name="q2"]:checked') || {}).value || "—",
+      q3:          (document.querySelector('input[name="q3"]:checked') || {}).value || "—",
+      q4:          document.getElementById('q4').value || "—",
+      q5a:         document.getElementById('q5a').value || "—",
+      q5b:         document.getElementById('q5b').value || "—",
+      q5c:         document.getElementById('q5c').value || "—",
+      q6:          document.getElementById('q6').value || "—",
+      score:       score + "/6",
+      imageData:   imageBase64 || "لم يتم الرفع"
+    };
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById('scoreDisplay').textContent = score + "/6";
+      const pct = Math.round((score/6)*100);
+      const msgs = ["استمر في المراجعة 💪", "جهد جيد، راجع الأخطاء 📚", "ممتاز! أداء رائع 🌟"];
+      document.getElementById('scoreMsg').textContent = pct >= 80 ? msgs[2] : pct >= 50 ? msgs[1] : msgs[0];
+      document.getElementById('resultCard').style.display = "block";
+      document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+    } catch(e) {
+      btn.disabled = false;
+      btn.textContent = "✅ إرسال جميع الإجابات";
+      alert("حدث خطأ في الإرسال. تأكد من الاتصال بالإنترنت.");
+    }
+  }
+</script>
+</body>
+</html>
